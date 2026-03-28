@@ -1,0 +1,21 @@
+server:
+  port: 8090
+
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/order_db
+    username: postgres
+    password: postgres
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: order-service-group
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      spring.json.type.mapping: orderCreated:com.example.orderservice.infrastructure.kafka.dto.OrderCreatedEvent,inventoryResult:com.example.orderservice.infrastructure.kafka.dto.InventoryResultEvent
